@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\CreateContactRequest;
 use App\Models\Contact;
 use Illuminate\Http\Request;
 
@@ -21,16 +22,9 @@ class ContactsController extends Controller
         $contact = Contact::findOrFail($id);
         return view('contacts.show', compact('contact'));
     }
-    public function store(Request $request)
+    public function store(CreateContactRequest $request)
     {
-        $request->validate([
-            'first_name' => 'required|min:4',
-            'last_name' => 'required',
-            'address' => 'required',
-            'telephone' => 'required|max:10|min:10',
-            'birthdate' => 'required',
-            'email' => 'email'
-        ]);
+        dd($request);
         $date = date('Y-m-d', strtotime($request->birthdate));
         Contact::create(['first_name' => $request->first_name, 'last_name' => $request->last_name, 'email' => $request->email, 'birthdate' => $date, 'telephone' => $request->telephone, 'address' => $request->address ]);
         return redirect(route('contacts.index'));

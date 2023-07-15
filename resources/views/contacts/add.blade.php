@@ -66,12 +66,8 @@
         top: 88px;
         left: 5px;
     }
-    input[type=text]:not(.browser-default).validate+label.email-label{
-        width: 0%;
-    }
-    .email-field{
-        position: relative;
-        bottom: 22px;
+    .email-label{
+        font-size: medium;
     }
     .text-danger{
         color: #dc3545;
@@ -117,7 +113,26 @@
                 <div class="row mb10">
                     <div class="input-field col s6">
                         <div>
+                            <label class="email-label">Email</label>
                             <a type="button" onclick="addMoreFields(this)" data-name="emails" class="btn waves-effect waves-light right add-button"><i class="material-icons">add</i></a>
+                        </div>
+
+                        <div id="emails-container" class="scrollable px-4">
+                            <div class="input-field">
+                                <div class="email-flex">
+
+                                    <p>
+                                        <label>
+                                            <input type="radio" data-id="0" name="emails_primary[]" class="mr-2 mb-2">
+                                          <span for="emails_primary[]">Primary</span>
+                                        </label>
+                                    </p>
+
+                                    {{-- <label >Primary</label> --}}
+                                </div>
+                                <input type="text" class="validate email-field" data-error="first_name_error" data-id="0" name="emails[]" id="emails">
+
+                            </div>
                         </div>
                         @error('primary_email')
                             <div class="text-danger">{{ $message }}</div>
@@ -130,27 +145,11 @@
                             <ul>
                                 @foreach($errors->get('emails.*') as $errs)
                                     @foreach($errs as $error)
-                                        <li>{{ $error }}</li>
+                                        <li class="text-danger">{{ $error }}</li>
                                     @endforeach
                                 @endforeach
                             </ul>
                         @endif
-                        <div id="emails-container" class="scrollable px-4">
-                            <div class="input-field">
-                                <div class="email-flex">
-                                    <p>
-                                        <label>
-                                            <input type="radio" data-id="0" name="emails_primary[]" class="mr-2 mb-2">
-                                          <span for="emails_primary[]">Primary</span>
-                                        </label>
-                                    </p>
-
-                                    {{-- <label >Primary</label> --}}
-                                </div>
-                                <input type="text" class="validate email-field" data-error="first_name_error" data-id="0" name="emails[]" id="emails">
-                                <label for="emails[]" class="email-label">Email</label>
-                            </div>
-                        </div>
                     </div>
                     <div class="input-field col s6">
                         <input id="birthdate" name="birthdate" type="text" class="datepicker" data-error=".birthday_error">
@@ -168,7 +167,7 @@
                 <div class="row mb10">
                     <div class="input-field col s12">
                         <textarea id="address" name="address" class="materialize-textarea" data-error=".address_error"></textarea>
-                        <label for="address">Addess</label>
+                        <label for="address">Address</label>
                         <div class="address_error "></div>
                     </div>
                 </div>
