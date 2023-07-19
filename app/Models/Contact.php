@@ -16,9 +16,8 @@ class Contact extends Model
         return $this->hasMany(Email::class);
     }
 
-    function primaryEmail()
+    function phones()
     {
-        return $this->hasOne(Email::class, 'id', 'primary_email_id');
+        return $this->hasMany(Phone::class);
     }
-
 }
