@@ -30,7 +30,7 @@ class CreateContactRequest extends FormRequest
             'birthdate' => 'required',
             'emails' => 'array',
             'emails.*' => 'required|email',
-            'primary_email' => ['required', 'email', Rule::notIn($this->emails)],
+            'primary_email' => ['required', 'email', Rule::in($this->emails)],
         ];
     }
 }

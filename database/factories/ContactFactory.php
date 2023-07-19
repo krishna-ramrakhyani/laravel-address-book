@@ -21,7 +21,6 @@ class ContactFactory extends Factory
         return [
             'first_name'=>$name,
             'last_name'=>fake()->lastName(),
-            'email'=>$email,
             'birthdate'=>fake()->date(),
             'telephone'=>fake()->phoneNumber(),
             'address'=>fake()->address(),

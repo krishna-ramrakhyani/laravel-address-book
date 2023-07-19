@@ -19,7 +19,6 @@
             <thead>
                 <tr>
                     <th>Name</th>
-                    <th>Email ID</th>
                     <th>Date Of Birth</th>
                     <th>Phone Number</th>
                     <th>Address</th>
@@ -32,7 +31,6 @@
                 @foreach ($contacts as $contact)
                 <tr>
                     <td>{{ $contact->first_name}} {{ $contact->last_name }}</td>
-                    <td>{{ $contact->email }}</td>
                     <td>{{ $contact->birthdate }}</td>
                     <td>{{ $contact->telephone }}</td>
                     <td>{{ $contact->address }}</td>

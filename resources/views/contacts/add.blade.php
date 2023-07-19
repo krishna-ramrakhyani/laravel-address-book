@@ -120,19 +120,59 @@
                         <div id="emails-container" class="scrollable px-4">
                             <div class="input-field">
                                 <div class="email-flex">
-
                                     <p>
-                                        <label>
-                                            <input type="radio" data-id="0" name="emails_primary[]" class="mr-2 mb-2">
+                                        <label style="visibility: hidden; opacity: 0;">
+                                            <input
+                                                type="radio"
+                                                data-id="0"
+                                                name="emails_primary[]"
+                                                class="mr-2 mb-2"
+                                                checked
+                                                @if(old('primary_email') && old('emails.0') && old('primary_email') === old('emails.0'))
+                                                checked
+                                                @else
+
+                                                @endif>
                                           <span for="emails_primary[]">Primary</span>
                                         </label>
                                     </p>
 
                                     {{-- <label >Primary</label> --}}
                                 </div>
-                                <input type="text" class="validate email-field" data-error="first_name_error" data-id="0" name="emails[]" id="emails">
+                                <input type="text" class="validate email-field" data-id="0" name="emails[]" id="emails" value="{{old('emails.0')}}">
+
+
 
                             </div>
+                            @if (old('emails'))
+                                @foreach ( old('emails') as $i => $field)
+                                    @if ($i != 0)
+                                    <div class="form-group">
+                                        <div class="email-flex-between">
+                                            <a type="button" onclick="removeField(this)" data-name="emails" class="trash-button"><i class="material-icons">delete</i></a>
+                                            <div class="email-flex">
+                                                <p>
+                                                    <label>
+                                                        <input
+                                                            type="radio"
+                                                            data-id="{{$i}}" name="emails_primary[]" class="mr-2 mb-2"
+                                                            @if(old('primary_email') && old('emails.'.$i) && old('primary_email') === old('emails.'.$i))
+                                                                    checked
+                                                            @else
+
+                                                            @endif>
+                                                        <span for="${emails_primary[]">Primary</span>
+                                                    </label>
+                                                </p>
+                                            </div>
+                                        </div>
+                                        <input type="text" name="emails[]" data-id="{{$i}}" class="validate" value="{{old('emails.'.$i)}}">
+                                    </div>
+                                    @endif
+
+                                @endforeach
+                            @endif
+
                         </div>
                         @error('primary_email')
                             <div class="text-danger">{{ $message }}</div>
@@ -180,10 +220,12 @@
 @endsection
 @section('scripts')
 <script>
-    let data_counter = {'emails_primary_id':1, 'phone_nos_primary_id':1};
+    let data_counter = {'emails_primary_id':1};
     function addMoreFields(button) {
         let name = $(button).data('name');
         let container = $("#"+name+"-container");
+        let firstRadioButton = $(container.children().children()[0]).children().children();
+        firstRadioButton.attr('style', '');
         console.log($(`input[name='${name}_primary[]']`));
         container.append(`
             <div class="form-group">
@@ -198,14 +240,24 @@
                         </p>
                     </div>
                 </div>
-                <input type="text" name="${name}[]" data-id="${data_counter[name+"_primary_id"]}" class="validate">
+                <input type="text" name="${name}[]" data-id="${data_counter[name+"_primary_id"]}" class="validate" value="<?=old('emails.${data_counter[name+"_primary_id"]}') ?>">
             </div>
         `)
         data_counter[name+"_primary_id"] += 1;
     }
-
     function removeField(button) {
-        console.log($(button).parent().parent().remove())
+        let container = $(button).parent().parent().parent();
+        $(button).parent().parent().remove();
+        let childrens = container.children();
+        data_counter["emails_primary_id"] = 0;
+
+        console.log(childrens);
+        for(i=0; i<childrens.length; i++){
+            let field_childrens = $(childrens[i]).children();
+            $(field_childrens[1]).attr('data-id', data_counter["emails_primary_id"]);
+            data_counter["emails_primary_id"] += 1;
+        }
+        // console.log()
     }
 
     function getPrimaryDetail(name){
