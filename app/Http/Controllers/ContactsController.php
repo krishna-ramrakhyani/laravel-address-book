@@ -6,6 +6,7 @@ use App\Http\Requests\CreateContactRequest;
 use App\Http\Requests\UpdateContactRequest;
 use App\Models\Contact;
 use App\Models\Email;
+use App\Models\Phone;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
 
@@ -28,13 +29,11 @@ class ContactsController extends Controller
     }
     public function store(CreateContactRequest $request)
     {
-        // dd($request);
         $date = date('Y-m-d', strtotime($request->birthdate));
         $contact = Contact::create([
             'first_name' => $request->first_name,
             'last_name' => $request->last_name,
             'birthdate' => $date,
-            'telephone' => $request->telephone,
             'address' => $request->address ]);
 
         foreach ($request->emails as $address){
@@ -44,11 +43,20 @@ class ContactsController extends Controller
             ]);
         }
 
+        foreach ($request->phones as $number){
+            Phone::create([
+                'contact_id' => $contact->id,
+                'number' => $number,
+            ]);
+        }
+
         $email = $contact->emails()->where('email_address', $request->primary_email)->first();
-
         $email->made_primary_at = now();
-
         $email->save();
+
+        $phone = $contact->phones()->where('number', $request->primary_phone)->first();
+        $phone->made_primary_at = now();
+        $phone->save();
 
         return redirect(route('contacts.index'));
     }

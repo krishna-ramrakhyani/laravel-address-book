@@ -26,11 +26,18 @@ class CreateContactRequest extends FormRequest
             'first_name' => 'required|min:4',
             'last_name' => 'required',
             'address' => 'required',
-            'telephone' => 'required|max:10|min:10',
             'birthdate' => 'required',
             'emails' => 'array',
+            'phones' => 'array',
+            'phones.*' => 'required|max:10|min:10',
             'emails.*' => 'required|email',
             'primary_email' => ['required', 'email', Rule::in($this->emails)],
+        ];
+    }
+    public function messages(): array
+    {
+        return [
+            'emails.*.required' => 'Email :position is required',
         ];
     }
 }

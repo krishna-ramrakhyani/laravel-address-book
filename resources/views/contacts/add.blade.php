@@ -121,7 +121,10 @@
                             <div class="input-field">
                                 <div class="email-flex">
                                     <p>
-                                        <label style="visibility: hidden; opacity: 0;">
+                                        <label
+                                        @if (!old('emails') || !old('emails.1'))
+                                        style="visibility: hidden; opacity: 0;"
+                                        @endif>
                                             <input
                                                 type="radio"
                                                 data-id="0"
@@ -192,16 +195,96 @@
                         @endif
                     </div>
                     <div class="input-field col s6">
-                        <input id="birthdate" name="birthdate" type="text" class="datepicker" data-error=".birthday_error">
-                        <label for="birthdate">Birthdate</label>
-                        <div class="birthday_error "></div>
+                        <div>
+                            <label class="phone-label">Phone-No</label>
+                            <a type="button" onclick="addMoreFields(this)" data-name="phones" class="btn waves-effect waves-light right add-button"><i class="material-icons">add</i></a>
+                        </div>
+
+                        <div id="phones-container" class="scrollable px-4">
+                            <div class="input-field">
+                                <div class="email-flex">
+                                    <p>
+                                        <label
+                                        @if (!old('phones')|| !old('phones.1'))
+                                        style="visibility: hidden; opacity: 0;"
+                                        @endif
+                                        >
+                                            <input
+                                                type="radio"
+                                                data-id="0"
+                                                name="phones_primary[]"
+                                                class="mr-2 mb-2"
+                                                checked
+                                                @if(old('primary_phone') && old('phones.0') && old('primary_phone') === old('phones.0'))
+                                                checked
+                                                @else
+
+                                                @endif>
+                                          <span for="phones_primary[]">Primary</span>
+                                        </label>
+                                    </p>
+
+                                    {{-- <label >Primary</label> --}}
+                                </div>
+                                <input type="text" class="validate phone-field" data-id="0" name="phones[]" id="phones" value="{{old('phones.0')}}">
+
+
+
+                            </div>
+                            @if (old('phones'))
+                                @foreach ( old('phones') as $i => $field)
+                                    @if ($i != 0)
+                                    <div class="form-group">
+                                        <div class="phone-flex-between">
+                                            <a type="button" onclick="removeField(this)" data-name="phones" class="trash-button"><i class="material-icons">delete</i></a>
+                                            <div class="phone-flex">
+                                                <p>
+                                                    <label>
+                                                        <input
+                                                            type="radio"
+                                                            data-id="{{$i}}" name="phones_primary[]" class="mr-2 mb-2"
+                                                            @if(old('primary_phone') && old('phones.'.$i) && old('primary_phone') === old('phones.'.$i))
+                                                                    checked
+                                                            @else
+
+                                                            @endif>
+                                                        <span for="${phones_primary[]">Primary</span>
+                                                    </label>
+                                                </p>
+                                            </div>
+                                        </div>
+                                        <input type="text" name="phones[]" data-id="{{$i}}" class="validate" value="{{old('phones.'.$i)}}">
+                                    </div>
+                                    @endif
+
+                                @endforeach
+                            @endif
+
+                        </div>
+                        @error('primary_phone')
+                            <div class="text-danger">{{ $message }}</div>
+                        @enderror
+                        @error('phones')
+                            <div class="text-danger">{{ $message }}</div>
+                        @enderror
+                        @if($errors->has('phones.*'))
+                            <div class="text-danger">There are errors in one or more phones</div>
+                            <ul>
+                                @foreach($errors->get('phones.*') as $errs)
+                                    @foreach($errs as $error)
+                                        <li class="text-danger">{{ $error }}</li>
+                                    @endforeach
+                                @endforeach
+                            </ul>
+                        @endif
                     </div>
+
                 </div>
                 <div class="row mb10">
                     <div class="input-field col s12">
-                        <input id="telephone" name="telephone" type="tel" class="validate" data-error=".telephone_error">
-                        <label for="telephone">Telephone</label>
-                        <div class="telephone_error "></div>
+                        <input id="birthdate" name="birthdate" type="text" class="datepicker" data-error=".birthday_error">
+                        <label for="birthdate">Birthdate</label>
+                        <div class="birthday_error "></div>
                     </div>
                 </div>
                 <div class="row mb10">
@@ -220,7 +303,7 @@
 @endsection
 @section('scripts')
 <script>
-    let data_counter = {'emails_primary_id':1};
+    let data_counter = {'emails_primary_id':1, 'phones_primary_id': 1};
     function addMoreFields(button) {
         let name = $(button).data('name');
         let container = $("#"+name+"-container");
@@ -230,7 +313,7 @@
         container.append(`
             <div class="form-group">
                 <div class="email-flex-between">
-                    <a type="button" onclick="removeField(this)" data-name="emails" class="trash-button"><i class="material-icons">delete</i></a>
+                    <a type="button" onclick="removeField(this)" data-name="${name}" class="trash-button"><i class="material-icons">delete</i></a>
                     <div class="email-flex">
                         <p>
                             <label>
@@ -240,22 +323,24 @@
                         </p>
                     </div>
                 </div>
-                <input type="text" name="${name}[]" data-id="${data_counter[name+"_primary_id"]}" class="validate" value="<?=old('emails.${data_counter[name+"_primary_id"]}') ?>">
+                <input type="text" name="${name}[]" data-id="${data_counter[name+"_primary_id"]}" class="validate" value="<?=old('${name}.${data_counter[name+"_primary_id"]}') ?>">
             </div>
         `)
         data_counter[name+"_primary_id"] += 1;
     }
     function removeField(button) {
+        let name = $(button).data('name');
+        console.log(name);
         let container = $(button).parent().parent().parent();
         $(button).parent().parent().remove();
         let childrens = container.children();
-        data_counter["emails_primary_id"] = 0;
+        data_counter[name+"_primary_id"] = 0;
 
         console.log(childrens);
         for(i=0; i<childrens.length; i++){
             let field_childrens = $(childrens[i]).children();
-            $(field_childrens[1]).attr('data-id', data_counter["emails_primary_id"]);
-            data_counter["emails_primary_id"] += 1;
+            $(field_childrens[1]).attr('data-id', data_counter[name+"_primary_id"]);
+            data_counter[name+"_primary_id"] += 1;
         }
         // console.log()
     }
@@ -267,6 +352,7 @@
 
     $('#add-contact-form').submit(function () {
         $(this).append(`<input type="hidden" name="primary_email" value="${getPrimaryDetail('emails')}" />`);
+        $(this).append(`<input type="hidden" name="primary_phone" value="${getPrimaryDetail('phones')}" />`);
         return true;
     });
 </script>

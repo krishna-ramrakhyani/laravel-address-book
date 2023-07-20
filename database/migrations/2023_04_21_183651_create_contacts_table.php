@@ -16,7 +16,6 @@ return new class extends Migration
             $table->string('first_name')->nullable();
             $table->string('last_name')->nullable();
             $table->date('birthdate')->nullable();
-            $table->string('telephone')->nullable();
             $table->string('address')->nullable();
             $table->timestamps();
         });

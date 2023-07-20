@@ -22,7 +22,6 @@ class ContactFactory extends Factory
             'first_name'=>$name,
             'last_name'=>fake()->lastName(),
             'birthdate'=>fake()->date(),
-            'telephone'=>fake()->phoneNumber(),
             'address'=>fake()->address(),
         ];
     }
