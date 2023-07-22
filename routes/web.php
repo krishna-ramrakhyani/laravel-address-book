@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\ContactsController;
+use App\Http\Controllers\ExportController;
 use App\Http\Controllers\UsersController;
 use Illuminate\Support\Facades\Route;
 
@@ -24,3 +25,5 @@ Route::get('/contacts/{id}/edit', [\App\Http\Controllers\ContactsController::cla
 Route::put('/contacts/{id}', [\App\Http\Controllers\ContactsController::class, 'update'])->name('contacts.update');
 Route::put('/contacts/{id}/delete', [\App\Http\Controllers\ContactsController::class, 'modal'])->name('contacts.show');
 Route::delete('contacts/{id}', [\App\Http\Controllers\ContactsController::class, 'delete'])->name('contacts.delete');
+
+Route::get('/contacts/export', [ExportController::class, 'export'])->name('contacts.export');
