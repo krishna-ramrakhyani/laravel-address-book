@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\ContactsController;
 use App\Http\Controllers\ExportController;
+use App\Http\Controllers\ImportController;
 use App\Http\Controllers\UsersController;
 use Illuminate\Support\Facades\Route;
 
@@ -27,3 +28,5 @@ Route::put('/contacts/{id}/delete', [\App\Http\Controllers\ContactsController::c
 Route::delete('contacts/{id}', [\App\Http\Controllers\ContactsController::class, 'delete'])->name('contacts.delete');
 
 Route::get('/contacts/export', [ExportController::class, 'export'])->name('contacts.export');
+Route::get('/contacts/skeleton', [ExportController::class, 'skeleton'])->name('contacts.skeleton');
+Route::post('/contacts/import', [ImportController::class, 'import'])->name('contacts.import');
