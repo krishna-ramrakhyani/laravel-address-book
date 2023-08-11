@@ -36,6 +36,7 @@ class ContactsExport implements FromCollection, WithMapping, WithHeadings, Shoul
             implode(', ', $contact->phones->where('made_primary_at', null)->pluck('number')->toArray()),
             implode(', ', $contact->phones->where('made_primary_at','!=', null)->pluck('number')->toArray()),
             $contact->address,
+            $contact->birthdate,
             Carbon::parse($contact->updated_at)->toFormattedDateString(),
             Carbon::parse($contact->created_at)->toFormattedDateString()
         ] ;
@@ -53,6 +54,7 @@ class ContactsExport implements FromCollection, WithMapping, WithHeadings, Shoul
             'secondary_telephones',
             'primary_telephone',
             'address',
+            'birthdate',
             'updated_at',
             'created_at'
         ];
