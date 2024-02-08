@@ -1,12 +1,6 @@
 @extends('layouts.app')
 @section('styles')
 <style>
-    @media (min-width: 900px) {
-        .large_screen_padding {
-            padding: 0 3rem;
-        }
-    }
-
     .scrollable{
         border: 1px solid #DDD;
         border-radius: 7px;
@@ -28,12 +22,6 @@
     .px-4{
         padding-left: 4px;
         padding-right: 4px;
-    }
-    .email-flex{
-        display: flex;
-        justify-content: end;
-        align-items: center;
-        /* d-flex justify-content-end align-items-center */
     }
     .email-flex-between{
         display: flex;
@@ -153,7 +141,7 @@
                                     <div class="form-group">
                                         <div class="email-flex-between">
                                             <a type="button" onclick="removeField(this)" data-name="emails" class="trash-button"><i class="material-icons">delete</i></a>
-                                            <div class="email-flex">
+                                            <div>
                                                 <p>
                                                     <label>
                                                         <input
@@ -307,14 +295,17 @@
     function addMoreFields(button) {
         let name = $(button).data('name');
         let container = $("#"+name+"-container");
+
         let firstRadioButton = $(container.children().children()[0]).children().children();
         firstRadioButton.attr('style', '');
+
         console.log($(`input[name='${name}_primary[]']`));
+
         container.append(`
             <div class="form-group">
                 <div class="email-flex-between">
                     <a type="button" onclick="removeField(this)" data-name="${name}" class="trash-button"><i class="material-icons">delete</i></a>
-                    <div class="email-flex">
+                    <div>
                         <p>
                             <label>
                                 <input type="radio" data-id="${data_counter[name+"_primary_id"]}" name="${name}_primary[]" class="mr-2 mb-2">
