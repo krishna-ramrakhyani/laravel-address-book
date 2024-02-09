@@ -2,6 +2,8 @@
 
 namespace App\Http\Requests;
 
+use App\Models\Email;
+use Illuminate\Database\Query\Builder;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -22,6 +24,7 @@ class CreateContactRequest extends FormRequest
      */
     public function rules(): array
     {
+        // $contact_id = Email::where('email_address', $this->primary_email)->first()->id;
         return [
             'first_name' => 'required|min:4',
             'last_name' => 'required',
@@ -31,13 +34,15 @@ class CreateContactRequest extends FormRequest
             'phones' => 'array',
             'phones.*' => 'required|max:10|min:10',
             'emails.*' => 'required|email',
-            'primary_email' => ['required', 'email', Rule::in($this->emails)],
+            'primary_email' => ['required', 'email', Rule::in($this->emails), Rule::unique('emails', 'email_address')],
+            'primary_phone' => ['required', 'max:10','min:10', Rule::in($this->phones), Rule::unique('phones', 'number')],
         ];
     }
     public function messages(): array
     {
         return [
-            'emails.*.required' => 'Email :position is required',
+            'emails.*.required' => 'Email Field :position is required',
+            'phones.*.required' => 'Phone Field :position is required'
         ];
     }
 }
