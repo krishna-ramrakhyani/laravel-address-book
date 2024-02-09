@@ -3,6 +3,7 @@
 namespace App\Exports;
 
 use App\Interfaces\ExcelConstantHelper;
+use Carbon\Carbon;
 use Maatwebsite\Excel\Concerns\Exportable;
 use Maatwebsite\Excel\Concerns\FromCollection;
 use Maatwebsite\Excel\Concerns\ShouldAutoSize;
@@ -10,6 +11,7 @@ use Maatwebsite\Excel\Concerns\WithEvents;
 use Maatwebsite\Excel\Concerns\WithHeadings;
 use Maatwebsite\Excel\Concerns\WithStyles;
 use Maatwebsite\Excel\Events\AfterSheet;
+use PhpOffice\PhpSpreadsheet\Shared\Date;
 use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
 
 class ValidationFailureExport implements FromCollection, ShouldAutoSize, WithStyles, ExcelConstantHelper, WithHeadings, WithEvents
@@ -186,7 +188,9 @@ class ValidationFailureExport implements FromCollection, ShouldAutoSize, WithSty
                 if($value == null){
                     $sheet->getCell('I'.$row_no)->setValue('');
                 }else{
-                    $sheet->getCell('I'.$row_no)->setValue($value);
+                    $carbon_date = Carbon::instance(Date::excelToDateTimeObject(((int)$value)));
+                    $date = substr($carbon_date, 0, 10);
+                    $sheet->getCell('I'.$row_no)->setValue($date);
                 }
             }
         }
