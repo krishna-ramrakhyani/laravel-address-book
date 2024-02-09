@@ -2,6 +2,9 @@
 
 namespace App\Http\Requests;
 
+use App\Models\Email;
+use Illuminate\Database\Query\Builder;
+// use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -22,15 +25,25 @@ class UpdateContactRequest extends FormRequest
      */
     public function rules(): array
     {
+        $contact_id = $this->contact_id;
         return [
             'first_name' => 'required|min:4',
             'last_name' => 'required',
             'address' => 'required',
-            'telephone' => 'required|max:10|min:10',
             'birthdate' => 'required',
             'emails' => 'array',
+            'phones' => 'array',
+            'phones.*' => 'required|max:10|min:10',
             'emails.*' => 'required|email',
-            'primary_email' => ['required', 'email', Rule::in($this->emails)],
+            'primary_email' => ['required', 'email', Rule::in($this->emails), Rule::unique('emails', 'email_address')->where(fn (Builder $query) => $query->where('contact_id', '!=', $contact_id))],
+            'primary_phone' => ['required', 'max:10', 'min:10', Rule::in($this->phones), Rule::unique('phones', 'number')->where(fn (Builder $query) => $query->where('contact_id', '!=', $contact_id))],
+        ];
+    }
+    public function messages(): array
+    {
+        return [
+            'emails.*.required' => 'Email Field :position is required',
+            'phones.*.required' => 'Phone Field :position is required'
         ];
     }
 }
