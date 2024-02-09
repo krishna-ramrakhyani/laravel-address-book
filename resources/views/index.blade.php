@@ -42,6 +42,8 @@
                     <th>Name</th>
                     <th>Date Of Birth</th>
                     <th>Address</th>
+                    <th>Primary Phone-No</th>
+                    <th>Primary Email</th>
                     <th></th>
                     <th></th>
                 </tr>
@@ -53,6 +55,8 @@
                     <td>{{ $contact->first_name}} {{ $contact->last_name }}</td>
                     <td>{{ $contact->birthdate }}</td>
                     <td>{{ $contact->address }}</td>
+                    <td>{{ $contact->getPrimaryPhone() }}</td>
+                    <td>{{ $contact->getPrimaryEmail() }}</td>
                     <td><a class="btn btn-floating green lighten-2" href="{{route('contacts.edit', $contact->id)}}"><i class="material-icons">edit</i></a></td>
                     <td><form action="{{route('contacts.delete', $contact->id)}}" method="POST" style="display: inline;">
                         @csrf
